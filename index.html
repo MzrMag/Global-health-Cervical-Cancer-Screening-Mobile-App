@@ -1,12 +1,12 @@
 
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Cervical Health | Phone Demo</title>
-
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Cervical Health | Phone Demo</title>
+<style>
         * {
             box-sizing: border-box;
         }
@@ -236,291 +236,248 @@
             margin: 12px 0;
             overflow-wrap: anywhere;
         }
-    </style>
+    
+body { background: #fff; align-items: start; padding: 16px 12px; }
+.demo-layout { display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:24px; }
+.phone { width:350px; max-width:calc(100vw - 24px); height:790px; display:flex; flex-direction:column; box-shadow:none; }
+.top { flex:0 0 29px; }
+.screen { background:#fff; flex:1; min-height:0; overflow:hidden; }
+.status, header, .nav { flex-shrink:0; }
+main { min-height:0; overflow-y:auto; padding:12px; }
+h2 { font-size:20px; margin:6px 0; }
+p { margin:8px 0; line-height:1.35; overflow-wrap:anywhere; }
+small, .notice { font-size:12px; }
+.notice { margin-top:10px; }
+.preview { background:#fff; margin:10px 0; height:100px; }
+.preview img { height:100px; }
+button, .upload { padding:8px; margin:5px 0; }
+label.field { margin:6px 0 3px; }
+.request { background:#fff; border:1px solid #a1b3ab; padding:10px; }
+.result, .result[data-level="medium"] { background:#fff; }
+.hidden { display:none !important; }
+</style>
 </head>
-
 <body>
-
 <div>
-    <div class="phone">
-
-        <div class="top">
-            <span class="speaker"></span>
-            <span class="camera"></span>
-        </div>
-
-        <div class="screen">
-
-            <div class="status">
-                <span id="clock">9:41</span>
-                <span>▴ 4G ▮▮▮ ▰ 78%</span>
-            </div>
-
-            <header>Cervical Health</header>
-
-            <main>
-
-                <!-- ===================================== -->
-                <!-- STEP 1: NEW SCREENING                 -->
-                <!-- ===================================== -->
-
-                <section id="home">
-
-                    <small>Step 1 of 4</small>
-                    <h2>New screening</h2>
-                    <small>Healthcare worker demonstration</small>
-
-                    <button
-                        type="button"
-                        class="preview"
-                        id="preview"
-                        style="color:#20342e; cursor:pointer"
-                        aria-label="Choose an example image from your device">
-                        ▣<br>
+<div class="demo-layout"><div class="phone">
+<div class="top">
+<span class="speaker"></span>
+<span class="camera"></span>
+</div>
+<div class="screen">
+<div class="status">
+<span id="clock">9:41</span>
+<span>▴ 4G ▮▮▮ ▰ 78%</span>
+</div>
+<header>Cervical Health</header>
+<main>
+<!-- ===================================== -->
+<!-- STEP 1: NEW SCREENING                 -->
+<!-- ===================================== -->
+<section id="home">
+<small>Step 1 of 4</small>
+<h2>New screening</h2>
+<small>Healthcare worker demonstration</small>
+<button aria-label="Choose an example image from your device" class="preview" id="preview" style="color:#20342e; cursor:pointer" type="button">
+                        ▣<br/>
                         Click to upload an example image
                     </button>
-
-                    <label class="upload">
+<label class="upload">
                         Take photo
-                        <input
-                            id="camera"
-                            type="file"
-                            accept="image/*"
-                            capture="environment">
-                    </label>
-
-                    <button
-                        type="button"
-                        class="secondary"
-                        id="uploadButton">
+                        <input accept="image/*" capture="environment" id="camera" type="file"/>
+</label>
+<button class="secondary" id="uploadButton" type="button">
                         Upload example image
                     </button>
-
-                    <input id="file" type="file" accept="image/*">
-
-                    <label class="field" for="patientId">
+<input accept="image/*" id="file" type="file"/>
+<label class="field" for="patientId">
                         Demo patient ID
                     </label>
-
-                    <input
-                        type="text"
-                        id="patientId"
-                        placeholder="e.g. P001"
-                        maxlength="60">
-
-                    <label class="field" for="jobTime">
+<input id="patientId" maxlength="60" placeholder="e.g. P001" type="text"/>
+<label class="field" for="jobTime">
                         Screening date and time
                     </label>
-
-                    <input type="datetime-local" id="jobTime">
-
-                    <label class="field" for="jobName">
+<input id="jobTime" type="datetime-local"/>
+<label class="field" for="jobName">
                         Job name (editable)
                     </label>
-
-                    <input
-                        type="text"
-                        id="jobName"
-                        maxlength="150">
-
-                    <button
-                        type="button"
-                        class="secondary"
-                        id="autoName">
+<input id="jobName" maxlength="150" type="text"/>
+<button class="secondary" id="autoName" type="button">
                         Generate name from ID and time
                     </button>
-
-                    <small>Use fictional IDs only.</small>
-
-                    <button id="analyze" disabled>
+<small>Use fictional IDs only.</small>
+<button disabled="" id="analyze">
                         Run analysis
                     </button>
-
-                </section>
-
-
-                <!-- ===================================== -->
-                <!-- STEP 2: ANALYSIS STATUS               -->
-                <!-- ===================================== -->
-
-                <section id="setup" class="hidden">
-
-                    <small>Step 2 of 4</small>
-                    <h2>Analysis status</h2>
-
-                    <p id="setupJob"></p>
-
-                    <div id="setupPreview" class="preview"></div>
-
-                    <p id="statusText" role="status">
+</section>
+<!-- ===================================== -->
+<!-- STEP 2: ANALYSIS STATUS               -->
+<!-- ===================================== -->
+<section class="hidden" id="setup">
+<small>Step 2 of 4</small>
+<h2>Analysis status</h2>
+<p id="setupJob"></p>
+<div class="preview" id="setupPreview"></div>
+<p id="statusText" role="status">
                         Processing image…
                     </p>
-
-                    <progress
-                        id="progress"
-                        max="100"
-                        value="0"
-                        style="width:100%">
-                    </progress>
-
-                    <button id="viewResults" disabled>
+<progress id="progress" max="100" style="width:100%" value="0">
+</progress>
+<button disabled="" id="viewResults">
                         View results
                     </button>
-
-                    <button class="secondary" id="setupBack">
+<button class="secondary" id="setupBack">
                         Back
                     </button>
-
-                </section>
-
-
-                <!-- ===================================== -->
-                <!-- STEP 3: SCREENING RESULTS             -->
-                <!-- ===================================== -->
-
-                <section id="results" class="hidden">
-
-                    <small>Step 3 of 4</small>
-                    <h2>Screening results</h2>
-
-                    <p id="resultJob"></p>
-
-                    <div id="resultPreview" class="preview"></div>
-
-                    <div class="result" data-level="medium">
-
-                        <span class="tag">
+</section>
+<!-- ===================================== -->
+<!-- STEP 3: SCREENING RESULTS             -->
+<!-- ===================================== -->
+<section class="hidden" id="results">
+<small>Step 3 of 4</small>
+<h2>Screening results</h2>
+<p id="resultJob"></p>
+<div class="preview" id="resultPreview"></div>
+<div class="result" data-level="medium">
+<span class="tag">
                             Example result · simulated
                         </span>
-
-                        <h2>Suspicious abnormality</h2>
-
-                        <p>
+<h2>Suspicious abnormality</h2>
+<p>
                             Example finding: irregular acetowhite
                             region near the transformation zone.
                             Simulated confidence: 87%.
                         </p>
-
-                        <small>
+<small>
                             Fictional result; not an AI assessment
                             of the uploaded image.
                         </small>
-
-                    </div>
-
-                    <p>
+</div>
+<p>
                         Example next step: refer for clinical
                         evaluation and colposcopy as appropriate.
                     </p>
-
-                    <button id="agree">
+<button id="agree">
                         Agree with result
                     </button>
-
-                    <button class="secondary" id="disagree">
+<button class="secondary" id="disagree">
                         Disagree with result
                     </button>
-
-                </section>
-
-
-                <!-- ===================================== -->
-                <!-- STEP 4: FEEDBACK AND PATIENT CONSENT  -->
-                <!-- ===================================== -->
-
-                <section id="review" class="hidden">
-
-                    <small>Step 4 of 4</small>
-
-                    <h2>Clinical feedback and patient consent</h2>
-
-                    <p id="reviewOutcome"></p>
-
-                    <form id="reviewForm">
-
-                        <label class="field" for="annotate">
+</section>
+<!-- ===================================== -->
+<!-- STEP 4: FEEDBACK AND PATIENT CONSENT  -->
+<!-- ===================================== -->
+<section class="hidden" id="review">
+<small>Step 4 of 4</small>
+<h2>Clinical feedback</h2>
+<p id="reviewOutcome"></p>
+<form id="reviewForm">
+<label class="field" for="annotate">
                             Would you like to mark any areas
                             of concern on the image?
                         </label>
-
-                        <select id="annotate">
-                            <option value="no">
+<select id="annotate">
+<option value="no">
                                 No, skip annotation
                             </option>
-                            <option value="yes">
+<option value="yes">
                                 Yes, annotate image
                             </option>
-                        </select>
-
-                        <!-- Manual annotation -->
-
-                        <div id="annotation" class="hidden">
-
-                            <p>
-                                <small>
+</select>
+<!-- Manual annotation -->
+<div class="hidden" id="annotation">
+<p>
+<small>
                                     Draw directly on the image
                                     to highlight your findings.
                                 </small>
-                            </p>
-
-                            <canvas
-                                id="canvas"
-                                style="
+</p>
+<canvas id="canvas" style="
                                     width:100%;
                                     touch-action:none;
                                     border:1px solid #a1b3ab;
                                 ">
-                            </canvas>
-
-                            <button
-                                type="button"
-                                class="secondary"
-                                id="clear">
+</canvas>
+<button class="secondary" id="clear" type="button">
                                 Clear marks
                             </button>
-
-                            <label class="field" for="label">
+<label class="field" for="label">
                                 Manual assessment
                             </label>
-
-                            <select id="label">
-                                <option value="">
+<select id="label">
+<option value="">
                                     Select assessment
                                 </option>
-                                <option>Low risk</option>
-                                <option>Suspicious abnormality</option>
-                                <option>High-risk finding</option>
-                                <option>Inconclusive</option>
-                            </select>
-
-                        </div>
-
-                        <label class="field" for="notes">
+<option>Low risk</option>
+<option>Suspicious abnormality</option>
+<option>High-risk finding</option>
+<option>Inconclusive</option>
+</select>
+</div>
+<label class="field" for="notes">
                             Comments (optional)
                         </label>
-
-                        <textarea
-                            id="notes"
-                            rows="2"
-                            maxlength="500"
-                            placeholder="Do not enter patient identifiers.">
+<textarea id="notes" maxlength="500" placeholder="Do not enter patient identifiers." rows="2">
                         </textarea>
+<!-- Required patient consent -->
 
-                        <!-- Required patient consent -->
 
-                        <div class="request">
-
-                            <strong>
+</form>
+<button class="secondary" id="cancel">
+                        Back to results
+                    </button>
+</section>
+<!-- ===================================== -->
+<!-- CONFIRMATION                          -->
+<!-- ===================================== -->
+<section class="hidden" id="confirmation">
+<h2>Feedback recorded</h2>
+<div class="request" id="summary"></div>
+<small>
+                        Saved in this demo session only.
+                        No clinician has been contacted and
+                        no data has been shared.
+                    </small>
+<button id="newScreen">
+                        Start new screening
+                    </button>
+<button class="secondary" id="viewRequests">
+                        View feedback history
+                    </button>
+</section>
+<!-- ===================================== -->
+<!-- FEEDBACK HISTORY                      -->
+<!-- ===================================== -->
+<section class="hidden" id="history">
+<h2>Feedback history</h2>
+<div id="requestList"></div>
+<button class="secondary" id="historyBack">
+                        Back
+                    </button>
+</section>
+<p class="notice">
+                    Prototype only · Not for clinical use.
+                    Images and feedback stay in this browser session.
+                    No real diagnosis or referral is made.
+                </p>
+</main>
+<!-- Android navigation bar -->
+<div class="nav">
+<button aria-label="Back" id="back">◀</button>
+<button aria-label="Home" id="reset">○</button>
+<button aria-label="Overview" id="overview">□</button>
+</div>
+</div>
+</div><div class="phone hidden" id="consentPhone"><div class="top"><span class="speaker"></span><span class="camera"></span></div><div class="screen"><div class="status"><span id="clock2">9:41</span><span>▴ 4G ▮▮▮ ▰ 78%</span></div><header>Cervical Health</header><main><small>Step 4 of 4 · Continued</small><h2>Patient consent</h2><div id="consentMount"><div class="request">
+<strong>
                                 Patient consent (required)
                             </strong>
-
-                            <p>
+<p>
                                 Ask the patient for permission
                                 before sharing their examination
                                 image and related clinical information.
                             </p>
-
-                            <p>
+<p>
                                 With permission, authorized specialists
                                 may review the image, mark areas of
                                 concern and provide their assessment.
@@ -528,143 +485,52 @@
                                 may also be used to improve the AI
                                 screening tool.
                             </p>
-
-                            <label class="field" for="consent">
+<label class="field" for="consent">
                                 Has the patient agreed to share
                                 data for specialist review?
                             </label>
-
-                            <select id="consent" required>
-
-                                <option value="">
+<select form="reviewForm" id="consent" required="">
+<option value="">
                                     Select patient decision
                                 </option>
-
-                                <option value="yes">
+<option value="yes">
                                     Yes, patient agrees
                                 </option>
-
-                                <option value="no">
+<option value="no">
                                     No, patient declines
                                 </option>
-
-                            </select>
-
-                            <label class="field" for="trainingConsent">
+</select>
+<label class="field" for="trainingConsent">
                                 Has the patient agreed to use
                                 de-identified data for AI training?
                             </label>
-
-                            <select id="trainingConsent" required>
-
-                                <option value="">
+<select form="reviewForm" id="trainingConsent" required="">
+<option value="">
                                     Select patient decision
                                 </option>
-
-                                <option value="yes">
+<option value="yes">
                                     Yes, patient agrees
                                 </option>
-
-                                <option value="no">
+<option value="no">
                                     No, patient declines
                                 </option>
-
-                            </select>
-
-                            <p>
-                                <small>
+</select>
+<p>
+<small>
                                     Consent must be recorded before
                                     submitting feedback. Declining
                                     does not affect care. No data is
                                     shared without permission.
                                     This demo does not transmit data.
                                 </small>
-                            </p>
-
-                        </div>
-
-                        <button type="submit">
+</p>
+</div><button form="reviewForm" type="submit">
                             Save feedback and consent
-                        </button>
-
-                    </form>
-
-                    <button class="secondary" id="cancel">
-                        Back to results
-                    </button>
-
-                </section>
-
-
-                <!-- ===================================== -->
-                <!-- CONFIRMATION                          -->
-                <!-- ===================================== -->
-
-                <section id="confirmation" class="hidden">
-
-                    <h2>Feedback recorded</h2>
-
-                    <div class="request" id="summary"></div>
-
-                    <small>
-                        Saved in this demo session only.
-                        No clinician has been contacted and
-                        no data has been shared.
-                    </small>
-
-                    <button id="newScreen">
-                        Start new screening
-                    </button>
-
-                    <button class="secondary" id="viewRequests">
-                        View feedback history
-                    </button>
-
-                </section>
-
-
-                <!-- ===================================== -->
-                <!-- FEEDBACK HISTORY                      -->
-                <!-- ===================================== -->
-
-                <section id="history" class="hidden">
-
-                    <h2>Feedback history</h2>
-
-                    <div id="requestList"></div>
-
-                    <button class="secondary" id="historyBack">
-                        Back
-                    </button>
-
-                </section>
-
-                <p class="notice">
-                    Prototype only · Not for clinical use.
-                    Images and feedback stay in this browser session.
-                    No real diagnosis or referral is made.
-                </p>
-
-            </main>
-
-            <!-- Android navigation bar -->
-
-            <div class="nav">
-                <button aria-label="Back" id="back">◀</button>
-                <button aria-label="Home" id="reset">○</button>
-                <button aria-label="Overview" id="overview">□</button>
-            </div>
-
-        </div>
-    </div>
-
-    <div class="outside">
+                        </button></div><p class="notice">Prototype only · Not for clinical use. No data is transmitted.</p></main><div class="nav"><button aria-label="Back" id="consentBack">◀</button><button aria-label="Home" id="consentHome">○</button><button aria-label="Overview" id="consentHistory">□</button></div></div></div></div>
+<div class="outside">
         Low-cost Android phone simulation
     </div>
-
 </div>
-
-
 <script>
 
     // ==========================================
@@ -745,6 +611,8 @@
             );
         }
 
+        $("consentPhone").classList.toggle("hidden", id !== "review");
+        document.querySelectorAll("main").forEach(el => el.scrollTop = 0);
         active = id;
 
         window.scrollTo(0, 0);
@@ -969,6 +837,7 @@
                 Math.round(600 * img.height / img.width)
             );
 
+            canvas.style.width = Math.min(100, 180 * canvas.width / canvas.height / 2.98) + "%";
             clearMarks();
         };
 
@@ -1227,18 +1096,20 @@
 
     function tick() {
 
-        $("clock").textContent =
+        $("clock2").textContent = $("clock").textContent =
             new Date().toLocaleTimeString([], {
                 hour: "numeric",
                 minute: "2-digit"
             });
     }
 
+    $("consentBack").onclick = () => show("results");
+    $("consentHome").onclick = reset;
+    $("consentHistory").onclick = history;
     tick();
 
     setInterval(tick, 30000);
 
 </script>
-
 </body>
 </html>
